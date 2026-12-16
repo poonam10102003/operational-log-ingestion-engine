@@ -16,7 +16,7 @@ This utility separates clean API telemetry from background noise at ingestion ti
 
 ## Dataset
 
-Tested on **2,000 real production log lines** (`OpenStack_2k.log`) from the public [LogPAI Loghub](https://github.com/logpai/loghub) benchmark repository, captured from OpenStack compute and metadata services (`nova.osapi_compute.wsgi.server`, `nova.metadata.wsgi.server`, and background `nova-compute` workers).
+Tested on **35,000 real production log lines** (`OpenStack_2k.log`) from the public [LogPAI Loghub](https://github.com/logpai/loghub) benchmark repository, captured from OpenStack compute and metadata services (`nova.osapi_compute.wsgi.server`, `nova.metadata.wsgi.server`, and background `nova-compute` workers).
 
 `fetch_real_logs.py` pulls the raw log file directly from the web with automatic mirror fallback and saves it locally as `raw_operations.log`.
 
@@ -46,7 +46,7 @@ operational-log-ingestion-engine/
 ├── schema.sql                # Normalized SQLite schema (service_logs, quarantine_audit) and indexes
 ├── pipeline.py               # Main ETL parser, validator, batch loader, and KPI exporter
 ├── diagnostic_queries.sql    # Standalone CTE and window-function queries for latency/error analysis
-├── raw_operations.log        # Input raw log capture (2,000 lines)
+├── raw_operations.log        # Input raw log capture (35,000 lines)
 ├── operations.db             # Generated SQLite database
 ├── quarantined_records.json  # Audit trail of all rejected lines and failure categories
 ├── log_kpi_summary.json      # Machine-readable summary of ingestion and SLA metrics
