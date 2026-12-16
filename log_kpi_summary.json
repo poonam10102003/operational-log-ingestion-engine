@@ -1,0 +1,42 @@
+{
+  "dataset_source": "LogPAI Loghub - OpenStack_2k.log",
+  "ingestion_metrics": {
+    "raw_lines_parsed": 2000,
+    "valid_records_loaded": 928,
+    "quarantined_records": 1072,
+    "duplicate_traces_dropped": 0,
+    "quarantine_rate_pct": 53.6
+  },
+  "quarantine_failure_breakdown": {
+    "MISSING_HTTP_TELEMETRY:status_or_latency": 917,
+    "MISSING_REQUIRED_FIELD:trace_id": 155
+  },
+  "sla_and_latency_diagnostics": {
+    "overall_avg_latency_ms": 256.85,
+    "overall_max_latency_ms": 712,
+    "total_sla_breaches": 0,
+    "service_breakdown": [
+      {
+        "service_name": "nova.osapi_compute.wsgi.server",
+        "total_requests": 809,
+        "avg_latency_ms": 259.5,
+        "max_latency_ms": 712,
+        "sla_breach_count": 0,
+        "error_count": 21,
+        "error_rate_pct": 2.6,
+        "latency_rank": 1
+      },
+      {
+        "service_name": "nova.metadata.wsgi.server",
+        "total_requests": 119,
+        "avg_latency_ms": 238.82,
+        "max_latency_ms": 467,
+        "sla_breach_count": 0,
+        "error_count": 8,
+        "error_rate_pct": 6.72,
+        "latency_rank": 2
+      }
+    ]
+  },
+  "execution_time_seconds": 0.1251
+}
